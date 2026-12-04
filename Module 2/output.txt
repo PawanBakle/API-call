@@ -1,0 +1,11 @@
+[
+  {
+    "task": "Write a single Python function that takes an S3 bucket name and a prefix string, and returns a list of all object keys in that bucket that start with the given prefix. Use the `boto3` library and keep the implementation under 10 lines."
+  },
+  {
+    "task": "Provide a single JSON object representing an IAM policy that grants `s3:GetObject` on all objects in the bucket `my-data-bucket` and `dynamodb:PutItem` on the table `UserEvents`. The policy should be minimal and valid for AWS."
+  },
+  {
+    "task": "Create a single regular expression that validates an AWS ARN for an IAM role. The ARN must match the pattern `arn:aws:iam::123456789012:role/RoleName` where the account ID is 12 digits and the role name may contain alphanumerics, hyphens, and underscores."
+  }
+]
