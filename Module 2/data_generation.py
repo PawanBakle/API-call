@@ -6,9 +6,14 @@ import json
 from dotenv import load_dotenv
 from groq import Groq
 load_dotenv() 
-print(os.environ.get("GROQ_API_KEY"))   
-
 # create a client object
+"""
+creating an array of inputs/requests which actual user can send to AI - for specific use-case
+if it's AWS assistant - user can ask AI for code, or json but if it's cook assistant - user can ask for cooking instruction - 
+so to understand and tweak the answers to those prompts with base prompt. 
+"""
+
+
 client = Groq(
     api_key=os.environ.get("GROQ_API_KEY"),
 )
@@ -49,9 +54,9 @@ chat_completion = client.chat.completions.create(
 print(f'answer given - {chat_completion.choices[0].message.content}')
 content = chat_completion.choices[0].message.content
 print(type(content))
-dataset = json.loads(content)
+dataset = json.loads(content) # plain str - object
 print(dataset)
 # print(f'convert - {value}' )
 print(f"Finish Reason = {chat_completion.choices[0].finish_reason}")
 with open('output.txt',"w") as f:
-    json.dump(dataset,f,indent=2)
+    json.dump(dataset,f,indent=2) # write into file
